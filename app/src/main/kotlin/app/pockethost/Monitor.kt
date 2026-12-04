@@ -14,13 +14,11 @@ object Monitor {
     private var lastAt = 0L
 
     /** Process id of the server process, if the platform lets us read it. */
-    fun pidOf(p: Process): Int? = runCatching {
-        if (Build.VERSION.SDK_INT >= 33) {
-            p.pid().toInt()
-        } else {
-            val f = p.javaClass.getDeclaredField("pid")
-            f.isAccessible = true
-            f.getInt(p)
+   fun pidOf(p: Process): Int? = runCatching {
+        val f = p.javaClass.getDeclaredField("pid")
+        f.isAccessible = true
+        f.getInt(p)
+    }.getOrNull()
         }
     }.getOrNull()
 
