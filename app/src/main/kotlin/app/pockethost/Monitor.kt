@@ -18,7 +18,6 @@ object Monitor {
         val f = p.javaClass.getDeclaredField("pid")
         f.isAccessible = true
         f.getInt(p)
-    }.getOrNull()
         }
     }.getOrNull()
 
